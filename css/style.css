@@ -1,6 +1,7 @@
+/* Variáveis globais: centralizam as cores e fontes do site em um só lugar para facilitar trocas futuras */
 :root {
     --cor-primaria: #22bd0e;
-    --cor-primaria-hover: #22bd0e;
+    --cor-primaria-hover: #22bd0e; /* Dica: se quiser que o botão escureça ao passar o mouse, mude este código para algo como #1a960b */
     --cor-texto: #334155;
     --cor-titulo: #0f172a;
     --cor-fundo: #f8fafc;
@@ -11,44 +12,47 @@
     --fonte-titulo: 'Poppins', sans-serif;
 }
 
+/* Reset básico: remove margens e espaçamentos padrão dos navegadores e evita que bordas aumentem o tamanho real das caixas */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Sticky Footer: Flexbox no Body */
+/* Configuração geral da página usando Flexbox em coluna para prender o rodapé lá embaixo (Sticky Footer) */
 body {
     font-family: var(--fonte-texto);
     color: var(--cor-texto);
     background-color: var(--cor-fundo);
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
+    min-height: 100vh; /* Garante que a página tenha no mínimo 100% da altura da tela */
 }
 
-/* Faz o conteúdo principal empurrar o footer para baixo */
+/* Faz o conteúdo principal esticar e ocupar todo o espaço vazio, empurrando o footer para o final */
 main {
     flex: 1; 
 }
 
+/* Estilo padrão para todos os títulos principais */
 h1, h2, h3 {
     font-family: var(--fonte-titulo);
     color: var(--cor-titulo);
     margin-bottom: 1rem;
 }
 
+/* Classe reutilizável que centraliza o conteúdo das seções e limita a largura máxima em telas muito grandes */
 .container {
     padding: 5rem 5%;
     max-width: 1200px;
     margin: 0 auto;
 }
 
-/* Header e Nav (Flexbox) */
+/* Barra superior fixa: acompanha a rolagem da página (sticky) e separa o logo à esquerda e o menu à direita */
 .header {
     position: sticky;
     top: 0;
-    z-index: 1000;
+    z-index: 1000; /* Garante que o menu fique sempre por cima dos outros elementos ao rolar */
     background-color: var(--cor-branco);
     display: flex;
     justify-content: space-between; 
@@ -57,6 +61,7 @@ h1, h2, h3 {
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
+/* Estilo do texto da logo */
 .logo {
     font-family: var(--fonte-titulo);
     font-size: 1.5rem;
@@ -64,28 +69,32 @@ h1, h2, h3 {
     color: var(--cor-titulo);
 }
 
+/* Coloca os itens do menu lado a lado, com espaço entre eles e sem as bolinhas padrão de lista */
 .nav-links {
     display: flex;
     gap: 2rem; 
     list-style: none; 
 }
 
+/* Estilo dos links do menu e transição suave de cor */
 .nav-links a {
-    text-decoration: none;
+    text-decoration: none; /* Remove o sublinhado padrão */
     color: var(--cor-texto);
     font-weight: 500;
     transition: color 0.3s;
 }
 
+/* Muda a cor do link do menu quando o mouse passa por cima */
 .nav-links a:hover {
     color: var(--cor-primaria);
 }
 
-/* Hero Section (Flexbox Coluna) */
+/* Banner principal: ocupa a tela inteira (100vh), centraliza o texto e aplica uma camada escura sobre o GIF de fundo */
 #hero {
     height: 100vh;
+    /* O '../img/' volta uma pasta (sai de 'css' e entra em 'img') para encontrar o GIF */
     background-image: linear-gradient(rgba(8, 78, 240, 0.308), rgba(15, 23, 42, 0.9)), url('../img/200w.gif');
-    background-size: cover;
+    background-size: cover; /* Faz a imagem cobrir toda a área sem distorcer */
     background-position: center;
     
     display: flex;
@@ -107,6 +116,7 @@ h1, h2, h3 {
     margin-bottom: 2rem;
 }
 
+/* Botão principal de destaque */
 .cta-button {
     background-color: var(--cor-primaria);
     color: var(--cor-branco);
@@ -123,27 +133,30 @@ h1, h2, h3 {
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
+/* Efeito ao passar o mouse no botão: ele sobe levemente (-2px) */
 .cta-button:hover {
     background-color: var(--cor-primaria-hover);
     transform: translateY(-2px);
 }
 
-/* Seção Sobre (2 Colunas) */
+/* Seção Sobre Mim: coloca o texto e a foto lado a lado com espaçamento */
 .sobre-conteudo {
     display: flex;
     gap: 3rem;
     align-items: center;
 }
 
+/* Faz o bloco de texto ocupar todo o espaço restante disponível ao lado da foto */
 .sobre-texto {
     flex: 1;
 }
 
 .sobre-texto p {
     margin-bottom: 1rem;
-    line-height: 1.6;
+    line-height: 1.6; /* Melhora o conforto de leitura entre as linhas */
 }
 
+/* Foto de perfil com tamanho fixo quadrado, cantos arredondados e corte ajustado sem achatar */
 .sobre-img {
     flex: 0 0 300px;
     width: 300px;
@@ -153,17 +166,19 @@ h1, h2, h3 {
     box-shadow: 0 10px 20px rgba(0,0,0,0.1);
 }
 
-/* Seção Habilidades (Flex Wrap) */
+/* Destaca o fundo da seção de habilidades com branco puro */
 #habilidades {
     background-color: var(--cor-branco);
 }
 
+/* Organiza os cartões de habilidades em linha e quebra para a linha de baixo quando faltar espaço (flex-wrap) */
 .habilidades-grid {
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
 }
 
+/* Cada cartão tem largura mínima de 200px e cresce igualmente para preencher a linha */
 .skill-card {
     flex: 1 1 200px;
     background-color: var(--cor-fundo);
@@ -174,38 +189,42 @@ h1, h2, h3 {
     font-weight: 500;
 }
 
-/* Seção Projetos (Flex Wrap) */
+/* Grade flexível dos cards de projetos */
 .projetos-grid {
     display: flex;
     flex-wrap: wrap;
     gap: 2rem;
 }
 
+/* Cartão individual de projeto (estruturado em coluna: imagem em cima, texto embaixo) */
 .projeto-card {
     flex: 1 1 300px;
     background-color: var(--cor-branco);
     border: 1px solid var(--cor-borda);
     border-radius: 8px;
-    overflow: hidden;
+    overflow: hidden; /* Corta as pontas da imagem para respeitar os cantos arredondados do card */
     display: flex;
     flex-direction: column;
-    text-decoration: none;
-    color: inherit;
+    text-decoration: none; /* Tira o sublinhado de link do card inteiro */
+    color: inherit; /* Mantém a cor normal do texto em vez de azul de link */
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
+/* Efeito de elevação e borda verde ao passar o mouse sobre o card do projeto */
 .projeto-card:hover {
     transform: translateY(-5px);
     border-color: var(--cor-primaria);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
 }
 
+/* Imagem de capa do card de projeto */
 .projeto-card img {
     width: 100%;
     height: 200px;
     object-fit: cover;
 }
 
+/* Área interna de texto do card, alinhando o link 'Ver detalhes' sempre na base do cartão */
 .projeto-info {
     padding: 1.5rem;
     flex: 1;
@@ -227,7 +246,9 @@ h1, h2, h3 {
     color: var(--cor-primaria-hover);
 }
 
-/* Estilos das Páginas Internas de Projetos */
+/* --- Estilos usados nas páginas internas de cada projeto (projeto1.html, projeto2.html, projeto3.html) --- */
+
+/* Caixa branca principal onde ficam os detalhes completos do projeto */
 .projeto-detalhe {
     background-color: var(--cor-branco);
     border: 1px solid var(--cor-borda);
@@ -236,6 +257,7 @@ h1, h2, h3 {
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
 }
 
+/* Link 'Voltar para Projetos' no topo das páginas internas */
 .voltar-link {
     display: inline-block;
     margin-bottom: 1.5rem;
@@ -249,6 +271,7 @@ h1, h2, h3 {
     color: var(--cor-primaria);
 }
 
+/* Imagem grande de banner dentro da página de detalhes do projeto */
 .projeto-banner {
     width: 100%;
     max-height: 400px;
@@ -269,6 +292,7 @@ h1, h2, h3 {
     font-size: 1.25rem;
 }
 
+/* Área dos botões de ação no rodapé do projeto */
 .projeto-acoes {
     margin-top: 2.5rem;
     display: flex;
@@ -276,7 +300,9 @@ h1, h2, h3 {
     flex-wrap: wrap;
 }
 
-/* Seção Contato e Formulário */
+/* --- Estilos prontos para a seção e formulário de contato --- */
+
+/* Cartão branco que envolve todo o formulário */
 .contato-form {
     background-color: var(--cor-branco);
     border: 1px solid var(--cor-borda);
@@ -288,6 +314,7 @@ h1, h2, h3 {
     gap: 1.5rem;
 }
 
+/* Caixa que agrupa campos relacionados dentro do formulário */
 .form-fieldset {
     border: 1px solid var(--cor-borda);
     border-radius: 8px;
@@ -297,6 +324,7 @@ h1, h2, h3 {
     gap: 1.25rem;
 }
 
+/* Título da caixa do fieldset */
 .form-fieldset legend {
     font-family: var(--fonte-titulo);
     font-weight: 600;
@@ -305,6 +333,7 @@ h1, h2, h3 {
     font-size: 1.1rem;
 }
 
+/* Agrupa cada rótulo (label) exatamente acima da sua caixa de texto */
 .campo-grupo {
     display: flex;
     flex-direction: column;
@@ -317,6 +346,7 @@ h1, h2, h3 {
     font-size: 0.95rem;
 }
 
+/* Aparência padrão dos campos de digitação, seleção e área de mensagem */
 .campo-grupo input,
 .campo-grupo select,
 .campo-grupo textarea {
@@ -330,10 +360,12 @@ h1, h2, h3 {
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* Permite redimensionar a caixa de mensagem apenas na vertical para não quebrar a largura do layout */
 .campo-grupo textarea {
     resize: vertical;
 }
 
+/* Destaca o campo com borda verde e brilho suave quando o usuário clica para digitar */
 .campo-grupo input:focus,
 .campo-grupo select:focus,
 .campo-grupo textarea:focus {
@@ -343,12 +375,14 @@ h1, h2, h3 {
     background-color: var(--cor-branco);
 }
 
+/* Texto auxiliar pequeno abaixo dos campos */
 .campo-grupo small {
     font-size: 0.8rem;
     color: var(--cor-texto);
     opacity: 0.8;
 }
 
+/* Alinha a caixinha de seleção (checkbox) ao lado do texto */
 .checkbox-label {
     display: flex;
     align-items: center;
@@ -360,10 +394,11 @@ h1, h2, h3 {
 .checkbox-label input[type="checkbox"] {
     width: 18px;
     height: 18px;
-    accent-color: var(--cor-primaria);
+    accent-color: var(--cor-primaria); /* Pinta o check com a cor verde do tema */
     cursor: pointer;
 }
 
+/* Alinha os botões de Enviar e Limpar lado a lado */
 .form-botoes {
     display: flex;
     gap: 1rem;
@@ -371,6 +406,7 @@ h1, h2, h3 {
     margin-top: 0.5rem;
 }
 
+/* Botão secundário para limpar o formulário */
 .btn-limpar {
     background-color: var(--cor-fundo);
     color: var(--cor-texto);
@@ -389,7 +425,7 @@ h1, h2, h3 {
     color: var(--cor-titulo);
 }
 
-/* Footer (Flexbox) */
+/* Rodapé escuro com o texto à esquerda e os links sociais à direita */
 footer {
     display: flex;
     justify-content: space-between;
