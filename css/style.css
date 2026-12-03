@@ -1,7 +1,7 @@
 /* Variáveis globais: centralizam as cores e fontes do site em um só lugar para facilitar trocas futuras */
 :root {
-    --cor-primaria: #22bd0e;
-    --cor-primaria-hover: #22bd0e; /* Dica: se quiser que o botão escureça ao passar o mouse, mude este código para algo como #1a960b */
+    --cor-primaria: #ce37ba;
+    --cor-primaria-hover: #bd0eae; /* Dica: se quiser que o botão escureça ao passar o mouse, mude este código para algo como #1a960b */
     --cor-texto: #334155;
     --cor-titulo: #0f172a;
     --cor-fundo: #f8fafc;
