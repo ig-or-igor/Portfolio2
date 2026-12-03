@@ -10,11 +10,14 @@
     <link rel="stylesheet" href="css/style.css">
     <title>Igor Borges | Portfólio</title>
 </head>
+
 <body>
 
+    <!-- Barra superior fixa com o nome e o menu de navegação -->
     <header class="header">
         <div class="logo">Igor Borges</div>
         <nav class="navbar">
+            <!-- Lista horizontal com links de âncora que rolam até cada seção -->
             <ul class="nav-links">
                 <li><a href="#hero">Início</a></li>
                 <li><a href="#sobre">Sobre Mim</a></li>
@@ -25,13 +28,18 @@
         </nav>
     </header>
 
+    <!-- Conteúdo principal da página -->
     <main>
+
+        <!-- Banner inicial em tela cheia -->
         <section id="hero">
             <h1>Jogo magic, formato pc e vibecodo</h1>
             <p>Infraestrutura, automação e desenvolvimento web.</p>
+            <!-- Botão de destaque que leva direto para os projetos -->
             <a href="#projetos" class="cta-button">Ver Projetos</a>
         </section>
 
+        <!-- Seção de apresentação pessoal em duas colunas -->
         <section id="sobre" class="container">
             <h2>Sobre Mim</h2>
             <div class="sobre-conteudo">
@@ -39,10 +47,12 @@
                     <p>Olá! Meu nome é Igor Borges Teixeira, sou estudante de TI residente em Ribeirão Preto. Tenho um forte interesse na intersecção entre infraestrutura e desenvolvimento, trabalhando desde a administração de servidores até a criação de scripts de automação.</p>
                     <p>Meu foco atual envolve redes (Cisco Packet Tracer), administração de sistemas Linux e Windows Server (Active Directory), além de desenvolvimento web com HTML, CSS e JavaScript. Estou sempre passeando com meus cachorros, editando vídeos ou explorando o mundo do retrogaming e emulação.</p>
                 </div>
+                <!-- Foto de perfil com texto alternativo para acessibilidade -->
                 <img src="img/esnupe.jpg" alt="Foto de Igor Borges" class="sobre-img">
             </div>
         </section>
 
+        <!-- Seção com a grade flexível de habilidades técnicas -->
         <section id="habilidades" class="container">
             <h2>Habilidades</h2>
             <div class="habilidades-grid">
@@ -55,6 +65,7 @@
             </div>
         </section>
 
+        <!-- Vitrine de projetos com cards clicáveis que abrem páginas internas -->
         <section id="projetos" class="container">
             <h2>Projetos</h2>
             <div class="projetos-grid">
@@ -63,7 +74,7 @@
                     <div class="projeto-info">
                         <h3>Extrator de Vídeos em Python</h3>
                         <p>Interface gráfica em Tkinter que utiliza yt-dlp e FFmpeg para automatizar o download e corte de clipes para edição de vídeo.</p>
-                        <span class="ver-mais">Ver detalhes &rarr;</span>
+                        <span class="ver-mais">Ver detalhes &rarr;</span>   
                     </div>
                 </a>
 
@@ -87,8 +98,61 @@
             </div>
         </section>
 
-        
+        <!-- Seção de contato conectada ao link '#contato' do menu -->
+        <section id="contato" class="container">
+            <h2>Contato</h2>
+            <form class="contato-form" action="#" method="post">
+                <!-- Agrupa os campos de identificação do visitante -->
+                <fieldset class="form-fieldset">
+                    <legend>Seus Dados</legend>
 
+                    <div class="campo-grupo">
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="assunto">Assunto</label>
+                        <select id="assunto" name="assunto">
+                            <option value="projeto">Orçamento ou Projeto</option>
+                            <option value="vaga">Oportunidade / Vaga</option>
+                            <option value="outro">Outro Assunto</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <!-- Agrupa a caixa de mensagem e confirmação -->
+                <fieldset class="form-fieldset">
+                    <legend>Mensagem</legend>
+
+                    <div class="campo-grupo">
+                        <label for="mensagem">Sua Mensagem *</label>
+                        <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva aqui os detalhes do seu contato..." required></textarea>
+                        <small>Campos marcados com * são obrigatórios.</small>
+                    </div>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="copia" value="sim">
+                        Desejo receber uma cópia desta mensagem no meu e-mail
+                    </label>
+                </fieldset>
+
+                <!-- Botões de envio e limpeza do formulário -->
+                <div class="form-botoes">
+                    <button type="submit" class="cta-button">Enviar Mensagem</button>
+                    <button type="reset" class="btn-limpar">Limpar</button>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Rodapé da página -->
     <footer>
         <p>&copy; 2026 Igor Borges Teixeira.</p>
         <div class="social-links">
@@ -96,6 +160,8 @@
             <a href="#">LinkedIn</a>
         </div>
     </footer>
-<script src="js/main.js"></script>
+
+    <!-- Carrega o JavaScript por último para garantir que o HTML já esteja montado na tela -->
+    <script src="js/main.js"></script>
 </body>
 </html>

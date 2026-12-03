@@ -1,7 +1,7 @@
 /* Variáveis globais: centralizam as cores e fontes do site em um só lugar para facilitar trocas futuras */
 :root {
     --cor-primaria: #ce37ba;
-    --cor-primaria-hover: #bd0eae; /* Dica: se quiser que o botão escureça ao passar o mouse, mude este código para algo como #1a960b */
+    --cor-primaria-hover: #bd0eae;
     --cor-texto: #334155;
     --cor-titulo: #0f172a;
     --cor-fundo: #f8fafc;
@@ -128,7 +128,7 @@ h1, h2, h3 {
     text-decoration: none;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 4px 10px rgba(206, 55, 186, 0.3);
     display: inline-block;
     transition: background-color 0.3s ease, transform 0.2s ease;
 }
@@ -163,7 +163,7 @@ h1, h2, h3 {
     height: 300px;
     object-fit: cover;
     border-radius: 12px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
 
 /* Destaca o fundo da seção de habilidades com branco puro */
@@ -210,7 +210,7 @@ h1, h2, h3 {
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-/* Efeito de elevação e borda verde ao passar o mouse sobre o card do projeto */
+/* Efeito de elevação e borda colorida ao passar o mouse sobre o card do projeto */
 .projeto-card:hover {
     transform: translateY(-5px);
     border-color: var(--cor-primaria);
@@ -246,7 +246,7 @@ h1, h2, h3 {
     color: var(--cor-primaria-hover);
 }
 
-/* --- Estilos usados nas páginas internas de cada projeto (projeto1.html, projeto2.html, projeto3.html) --- */
+/* Estilos usados nas páginas internas de cada projeto */
 
 /* Caixa branca principal onde ficam os detalhes completos do projeto */
 .projeto-detalhe {
@@ -300,7 +300,7 @@ h1, h2, h3 {
     flex-wrap: wrap;
 }
 
-/* --- Estilos prontos para a seção e formulário de contato --- */
+/* Estilos da seção e formulário de contato */
 
 /* Cartão branco que envolve todo o formulário */
 .contato-form {
@@ -365,13 +365,13 @@ h1, h2, h3 {
     resize: vertical;
 }
 
-/* Destaca o campo com borda verde e brilho suave quando o usuário clica para digitar */
+/* Destaca o campo com borda e brilho suave quando o usuário clica para digitar */
 .campo-grupo input:focus,
 .campo-grupo select:focus,
 .campo-grupo textarea:focus {
     outline: none;
     border-color: var(--cor-primaria);
-    box-shadow: 0 0 0 3px rgba(34, 189, 14, 0.15);
+    box-shadow: 0 0 0 3px rgba(206, 55, 186, 0.15);
     background-color: var(--cor-branco);
 }
 
@@ -394,7 +394,7 @@ h1, h2, h3 {
 .checkbox-label input[type="checkbox"] {
     width: 18px;
     height: 18px;
-    accent-color: var(--cor-primaria); /* Pinta o check com a cor verde do tema */
+    accent-color: var(--cor-primaria); /* Pinta o check com a cor do tema */
     cursor: pointer;
 }
 
@@ -406,7 +406,7 @@ h1, h2, h3 {
     margin-top: 0.5rem;
 }
 
-/* Botão secundário para limpar o formulário comentario*/
+/* Botão secundário para limpar o formulário */
 .btn-limpar {
     background-color: var(--cor-fundo);
     color: var(--cor-texto);
@@ -448,4 +448,11 @@ footer {
 
 .social-links a:hover {
     color: var(--cor-primaria);
+}
+
+/* Efeito ativado pelo JavaScript ao rolar a página */
+.header.scrolled {
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
